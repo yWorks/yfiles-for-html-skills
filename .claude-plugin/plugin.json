@@ -1,6 +1,6 @@
 {
   "name": "yfiles",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Comprehensive skills for developing yFiles for HTML applications including initialization, graph building, layouts, custom styling, and interactivity features",
   "author": {
     "name": "yFiles Team",
@@ -19,5 +19,11 @@
     "graph-builder",
     "interactive"
   ],
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "mcpServers": {
+    "yfiles": {
+      "command": "npx",
+      "args": ["-y", "yfiles-dev-suite@latest", "--mcp"]
+    }
+  }
 }

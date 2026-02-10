@@ -195,18 +195,16 @@ Adds interactive features:
 
 ## Working with yFiles MCP Server
 
-These skills are designed to work seamlessly with the [yFiles MCP server](https://www.yfiles.com/the-yfiles-sdk/web/yfiles-for-html/yfiles-mcp-server):
+**The yFiles MCP server is automatically used by this plugin!** When you install the plugin, the yFiles MCP server will be configured and used.
 
-```json
-{
-  "mcpServers": {
-    "yfiles": {
-      "command": "npx",
-      "args": ["-y", "@yworks/yfiles-mcp-server@latest"]
-    }
-  }
-}
-```
+These skills are designed to work seamlessly with the [yFiles MCP server](https://www.yfiles.com/the-yfiles-sdk/web/yfiles-for-html/yfiles-mcp-server), which provides:
+
+- Real-time access to yFiles API documentation
+- Symbol details and member lists
+- Implementation examples from official demos
+- Best practices and patterns
+
+> **Note**: The MCP server will be used automatically when Claude Code loads the plugin. However, you must be logged into the yFiles dev suite for the MCP server to access the documentation. Run `npx --yes yfiles-dev-suite@latest` if you haven't already.
 
 The skills will automatically query the MCP server for:
 - Current API documentation
