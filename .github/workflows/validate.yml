@@ -1,0 +1,90 @@
+name: Validate Plugin
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Validate plugin.json
+      run: |
+        # Check if plugin.json exists
+        if [ ! -f ".claude-plugin/plugin.json" ]; then
+          echo "Error: .claude-plugin/plugin.json not found"
+          exit 1
+        fi
+
+        # Validate JSON syntax
+        python3 -c "import json; json.load(open('.claude-plugin/plugin.json'))" || {
+          echo "Error: Invalid JSON in plugin.json"
+          exit 1
+        }
+
+        echo "✅ plugin.json is valid"
+
+    - name: Check plugin structure
+      run: |
+        # Verify required files
+        [ -f "README.md" ] || { echo "❌ README.md missing"; exit 1; }
+        [ -f "LICENSE" ] || { echo "❌ LICENSE missing"; exit 1; }
+        [ -f "CHANGELOG.md" ] || { echo "❌ CHANGELOG.md missing"; exit 1; }
+        [ -d "skills" ] || { echo "❌ skills directory missing"; exit 1; }
+
+        echo "✅ Plugin structure is valid"
+
+    - name: Validate skills
+      run: |
+        # Check each skill has required files
+        for skill_dir in skills/*/; do
+          skill_name=$(basename "$skill_dir")
+          echo "Checking skill: $skill_name"
+
+          [ -f "$skill_dir/SKILL.md" ] || {
+            echo "❌ $skill_name missing SKILL.md"
+            exit 1
+          }
+
+          [ -f "$skill_dir/examples.md" ] || {
+            echo "⚠️ $skill_name missing examples.md (recommended)"
+          }
+
+          [ -f "$skill_dir/reference.md" ] || {
+            echo "⚠️ $skill_name missing reference.md (recommended)"
+          }
+
+          echo "✅ $skill_name validated"
+        done
+
+    - name: Check for broken links
+      run: |
+        # Simple check for common broken link patterns
+        echo "Checking for broken internal links..."
+
+        # Check if referenced files exist
+        grep -r "](.*\.md)" skills/ README.md | while read -r line; do
+          file=$(echo "$line" | sed -n 's/.*](\([^)]*\.md\)).*/\1/p')
+          if [[ ! -z "$file" && ! -f "$file" ]]; then
+            dir=$(dirname "$line" | cut -d: -f1)
+            full_path="$dir/$file"
+            if [ ! -f "$full_path" ]; then
+              echo "⚠️ Possible broken link: $file in $line"
+            fi
+          fi
+        done
+
+        echo "✅ Link check complete"
+
+    - name: Summary
+      run: |
+        echo "## Validation Summary"
+        echo "✅ All checks passed"
+        echo ""
+        echo "Skills included:"
+        ls -1 skills/
