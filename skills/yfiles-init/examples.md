@@ -23,6 +23,60 @@ Complete file templates for initializing yFiles applications.
 </html>
 ```
 
+## ESLint Configuration (Recommended)
+
+### eslint.config.mjs
+
+```javascript
+// eslint.config.mjs
+import tseslint from "typescript-eslint";
+import yfilesconfigs from "@yfiles/eslint-plugin/configs";
+
+export default tseslint.config(
+  // TypeScript rules (type-checked)
+  ...tseslint.configs.recommendedTypeChecked,
+
+  // yFiles plugin preset (type-checked)
+  yfilesconfigs.recommendedTypeChecked,
+
+  // Configure TypeScript project for typed linting
+  {
+    languageOptions: {
+      parserOptions: {
+        project: ["./tsconfig.json"],
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+
+  // Optional: customize individual rules
+  {
+    rules: {
+      // Enforce yFiles 3.0 import syntax
+      "@yfiles/replace-legacy-imports": "error",
+      // Enforce BaseClass() wrapper for interfaces
+      "@yfiles/fix-implements-using-baseclass": "error",
+    },
+  }
+);
+```
+
+### Installation
+
+```bash
+npm i -D eslint typescript typescript-eslint @yfiles/eslint-plugin
+```
+
+### Usage
+
+```bash
+# Lint all files
+npx eslint .
+
+# Auto-fix issues
+npx eslint . --fix
+```
+
 ## TypeScript Template (Minimal)
 
 ```typescript

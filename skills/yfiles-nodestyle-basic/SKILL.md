@@ -50,6 +50,8 @@ yfiles:yfiles_search_documentation(query="custom node style")
 3. Implement updateVisual() for performance
 4. Use visual caching to avoid unnecessary DOM updates
 
+**Note**: When implementing yFiles interfaces, always use `BaseClass()` wrapper instead of TypeScript `implements`. The `@yfiles/eslint-plugin` rule `@yfiles/fix-implements-using-baseclass` enforces this pattern.
+
 ## Code Examples
 
 See [examples.md](examples.md) for:

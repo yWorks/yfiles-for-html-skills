@@ -25,6 +25,7 @@ Setup Progress:
 - [ ] Create HTML entry point
 - [ ] Create main TypeScript/JavaScript file
 - [ ] Adjust import paths for license
+- [ ] Configure ESLint with yFiles plugin (recommended)
 - [ ] Test in browser
 ```
 
@@ -60,7 +61,17 @@ License path depends on demo location:
 - `demos-ts/category/demo/`: Use `../../../lib/license.json`
 - Adjust depth as needed
 
-**Step 4: Test**
+**Step 4: Configure ESLint (Recommended)**
+
+The official `@yfiles/eslint-plugin` helps catch common mistakes and ensures yFiles 3.0 best practices:
+
+```bash
+npm i -D eslint typescript typescript-eslint @yfiles/eslint-plugin
+```
+
+See [reference.md](reference.md) for complete ESLint configuration.
+
+**Step 5: Test**
 
 ```bash
 npm start

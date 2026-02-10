@@ -51,6 +51,8 @@ yfiles:yfiles_get_symbol_details(name="INode")
 - **getBounds()**: Rendering beyond layout bounds (badges, shadows)
 - **Group styles**: Hierarchical graph visualization
 
+**Note**: When implementing yFiles interfaces, always use `BaseClass()` wrapper instead of TypeScript `implements`. The `@yfiles/eslint-plugin` rule `@yfiles/fix-implements-using-baseclass` enforces this pattern.
+
 ## Code Examples
 
 See [examples.md](examples.md) for:

@@ -53,6 +53,8 @@ yfiles:yfiles_get_symbol_details(name="GeneralPath")
 - **isHit()**: When node shape isn't rectangular
 - **getOutline()**: When edges should crop at custom shape boundary
 
+**Note**: When implementing yFiles interfaces, always use `BaseClass()` wrapper instead of TypeScript `implements`. The `@yfiles/eslint-plugin` rule `@yfiles/fix-implements-using-baseclass` enforces this pattern.
+
 ## Code Examples
 
 See [examples.md](examples.md) for:

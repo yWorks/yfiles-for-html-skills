@@ -55,6 +55,8 @@ yfiles:yfiles_search_documentation(query="tooltips context menu")
 - **Overview**: GraphOverviewComponent for navigation
 - **Selection Events**: selection.item-added, selection.item-removed, current-item-changed
 
+**Note**: Always use `addEventListener` (yFiles 3.0) instead of `addListener` (yFiles 2.6). The `@yfiles/eslint-plugin` rule `@yfiles/replace-legacy-event-listeners` enforces this and auto-fixes legacy patterns.
+
 ## When to Implement
 
 - **Tooltips**: Show additional information on hover

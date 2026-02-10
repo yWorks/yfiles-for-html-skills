@@ -61,6 +61,8 @@ See [examples.md](examples.md) for full working code.
 - **Provider functions**: For computed values (styles, labels, layouts)
 - **updateGraph()**: Updates existing graph instead of rebuilding
 
+**Important**: Never directly assign to readonly properties like `node.layout`, `edge.sourceNode`, or `edge.targetNode`. Use IGraph methods instead (e.g., `graph.setNodeLayout()`, `graph.setEdgePorts()`). The `@yfiles/eslint-plugin` rule `@yfiles/suggest-setter-methods` warns about these mistakes.
+
 ## After Building
 
 Graph likely needs layout:
