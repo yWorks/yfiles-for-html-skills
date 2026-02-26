@@ -1,11 +1,21 @@
 ---
 name: yfiles-layout
-description: Applies automatic layout algorithms (HierarchicalLayout, OrganicLayout, TreeLayout, CircularLayout, OrthogonalLayout, RadialLayout) to arrange graph elements. Use when organizing graphs, applying layouts, or when user mentions "hierarchical", "organic", "tree", "circular", "orthogonal", "radial", "arrange nodes", or "apply layout".
+description: This skill should be used when the user asks to "apply a layout", "arrange nodes", "organize the graph", "apply hierarchical layout", "use organic layout", "use tree layout", or mentions layout algorithms like "HierarchicalLayout", "OrganicLayout", "TreeLayout", "CircularLayout", "OrthogonalLayout", or "RadialLayout".
 ---
 
 # Apply Automatic Layouts
 
-Executes layout algorithms to automatically arrange graph elements.
+Execute layout algorithms to automatically arrange graph elements.
+
+## Before Applying
+
+Always query the yFiles MCP for current API:
+
+```
+yfiles:yfiles_search_by_description(query="layout algorithm")
+yfiles:yfiles_get_symbol_details(name="HierarchicalLayout")
+yfiles:yfiles_get_symbol_details(name="LayoutExecutor")
+```
 
 ## Quick Start
 
@@ -19,69 +29,32 @@ await new LayoutExecutor({
 }).start()
 ```
 
-## Before Applying
-
-**Always query yFiles MCP for current API:**
-
-```
-yfiles:yfiles_search_by_description(query="layout algorithm")
-yfiles:yfiles_get_symbol_details(name="HierarchicalLayout")
-yfiles:yfiles_get_symbol_details(name="LayoutExecutor")
-```
-
 ## Choosing a Layout
 
-Quick decision guide:
-
-- **Tree (no cycles)?** → TreeLayout
-- **Directed/hierarchical?** → HierarchicalLayout
-- **Undirected network?** → OrganicLayout
-- **Center focus?** → RadialLayout
-- **Orthogonal routing?** → OrthogonalLayout
-- **Circular/cyclic?** → CircularLayout
-
-## Common Layouts
-
-See [algorithms.md](algorithms.md) for:
-- HierarchicalLayout (flowcharts, org charts)
-- OrganicLayout (social networks)
-- TreeLayout (file trees, decision trees)
-- CircularLayout (cycles)
-- OrthogonalLayout (technical diagrams)
-- RadialLayout (star topologies)
-
-## Advanced Configuration
-
-See [configuration.md](configuration.md) for:
-- LayoutData (constraints, hints)
-- Sequential layouts
-- Partial layouts
-- Incremental layouts
-- Fixed nodes
-
-## Complete Examples
-
-See [examples.md](examples.md) for working code.
+| Graph type | Algorithm |
+|---|---|
+| Tree (no cycles) | `TreeLayout` |
+| Directed / hierarchical | `HierarchicalLayout` |
+| Undirected network | `OrganicLayout` |
+| Center focus / star | `RadialLayout` |
+| Orthogonal routing | `OrthogonalLayout` |
+| Circular / cyclic | `CircularLayout` |
 
 ## LayoutExecutor Options
 
 ```typescript
 new LayoutExecutor({
-  graphComponent,        // Required
-  layout,               // Required: ILayoutAlgorithm
-  layoutData,           // Optional: Layout-specific data
+  graphComponent,          // Required
+  layout,                  // Required: ILayoutAlgorithm
+  layoutData,              // Optional: layout-specific constraints/hints
   animationDuration: '1s',
   animateViewport: true,
   easedAnimation: true
 })
 ```
 
-## After Layout
+## Additional Resources
 
-Layout is applied and animated. Viewport adjusts automatically if `animateViewport: true`.
-
-## MCP Tools
-
-- `yfiles:yfiles_search_documentation(query="layout algorithms")` - Overview
-- `yfiles:yfiles_get_symbol_details(name="LayoutExecutor")` - Executor API
-- `yfiles:yfiles_search_by_description(query="hierarchical layout")` - Specific algorithms
+- **`references/algorithms.md`** — Per-algorithm configuration: HierarchicalLayout, OrganicLayout, TreeLayout, CircularLayout, OrthogonalLayout, RadialLayout
+- **`references/configuration.md`** — LayoutData, sequential layouts, partial layouts, incremental layouts, fixed nodes
+- **`references/examples.md`** — Complete working code examples

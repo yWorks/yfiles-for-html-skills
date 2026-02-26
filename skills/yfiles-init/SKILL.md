@@ -1,11 +1,11 @@
 ---
 name: yfiles-init
-description: Initializes new yFiles for HTML applications with GraphComponent, license registration, and basic setup. Use when creating demos, starting projects, scaffolding applications, or when user mentions "create app", "new demo", "initialize", or "setup yfiles".
+description: This skill should be used when the user asks to "initialize a yFiles application", "create a new yFiles demo", "scaffold a yFiles project", "set up GraphComponent", or mentions "create app", "new demo", "initialize yFiles", "setup yFiles", or "License.value".
 ---
 
-# Initialize yFiles Application
+# Initialize a yFiles Application
 
-Creates a complete yFiles application following package conventions.
+Create a complete yFiles application following package conventions.
 
 ## Quick Start
 
@@ -13,14 +13,11 @@ Creates a complete yFiles application following package conventions.
 /yfiles-init [demo-name]
 ```
 
-Creates in current directory if no name specified.
+Creates in the current directory if no name is specified.
 
 ## Setup Checklist
 
-Copy this checklist and track progress:
-
 ```
-Setup Progress:
 - [ ] Verify GraphComponent API with yFiles MCP
 - [ ] Create HTML entry point
 - [ ] Create main TypeScript/JavaScript file
@@ -32,7 +29,7 @@ Setup Progress:
 
 **Step 1: Verify APIs**
 
-Use yFiles MCP server to confirm current API:
+Use the yFiles MCP server to confirm the current API:
 
 ```
 yfiles:yfiles_get_symbol_details(name="GraphComponent")
@@ -41,9 +38,8 @@ yfiles:yfiles_list_members(name="GraphComponent", includeInherited=true)
 
 **Step 2: Create files**
 
-See [examples.md](examples.md) for complete file templates.
+Essential pattern:
 
-**Essential pattern:**
 ```typescript
 import { GraphComponent, GraphEditorInputMode, License } from '@yfiles/yfiles'
 import licenseData from '../../lib/license.json'
@@ -54,11 +50,13 @@ const graphComponent = new GraphComponent('#graphComponent')
 graphComponent.inputMode = new GraphEditorInputMode()
 ```
 
+See `references/examples.md` for complete file templates.
+
 **Step 3: Adjust import paths**
 
 License path depends on demo location:
-- `demos-ts/category/demo/`: Use `../../../lib/license.json`
-- Adjust depth as needed
+- `demos-ts/category/demo/` → `../../../lib/license.json`
+- Adjust `../` depth to match directory nesting
 
 **Step 4: Test**
 
@@ -69,18 +67,12 @@ npm start
 
 ## Key Rules
 
-- **License first**: `License.value = licenseData` before any yFiles API
-- **Use CSS selectors**: `new GraphComponent('#id')` or `new GraphComponent(element)`
-- **Access graph via**: `graphComponent.graph`
-- **Set defaults before creating**: Configure `graph.nodeDefaults.style` before `createNode()`
+- **License first**: Call `License.value = licenseData` before any other yFiles API
+- **CSS selectors**: Use `new GraphComponent('#id')` or pass a DOM element
+- **Graph access**: `graphComponent.graph`
+- **Set defaults before creating nodes**: Configure `graph.nodeDefaults.style` before `createNode()`
 
-## Reference Files
+## Additional Resources
 
-- **[examples.md](examples.md)**: Complete code templates
-- **[reference.md](reference.md)**: API patterns and options
-
-## MCP Tools for Reference
-
-- `yfiles:yfiles_get_symbol_details` - Get API details
-- `yfiles:yfiles_search_symbols` - Find classes/interfaces
-- `yfiles:yfiles_search_documentation` - Find tutorials
+- **`references/examples.md`** — Complete HTML and TypeScript file templates
+- **`references/reference.md`** — API patterns, GraphComponent options, input mode configuration

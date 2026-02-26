@@ -1,11 +1,22 @@
 ---
 name: yfiles-interactivity
-description: Adds user interactivity to yFiles applications including tooltips, context menus, click handlers, graph search, overview component, hover effects, and selection events. Enables rich interactive diagram experiences. Use when implementing tooltips, context menus, search functionality, overview navigation, click events, hover effects, or when user mentions "tooltip", "context menu", "search", "overview", "click handler", "selection changed", "hover", or "interactive features".
+description: This skill should be used when the user asks to "add tooltips", "add a context menu", "implement graph search", "add an overview", "handle click events", "handle selection changes", or mentions "tooltip", "context menu", "search", "GraphOverviewComponent", "click handler", "selection changed", "hover effects", or "interactive features".
 ---
 
 # User Interactivity
 
-Add interactive features like tooltips, context menus, search, and navigation to yFiles applications.
+Add interactive features — tooltips, context menus, click handlers, graph search, and overview navigation — to yFiles applications.
+
+## Before Implementing
+
+Always query the yFiles MCP for current API:
+
+```
+yfiles:yfiles_get_symbol_details(name="GraphEditorInputMode")
+yfiles:yfiles_list_members(name="GraphEditorInputMode", includeInherited=true)
+yfiles:yfiles_get_symbol_details(name="GraphOverviewComponent")
+yfiles:yfiles_search_documentation(query="tooltips context menu")
+```
 
 ## Quick Start
 
@@ -35,64 +46,22 @@ graph.nodes.forEach(node => {
 })
 ```
 
-## Before Implementing
-
-**Always query yFiles MCP for current API:**
-
-```
-yfiles:yfiles_get_symbol_details(name="GraphEditorInputMode")
-yfiles:yfiles_list_members(name="GraphEditorInputMode", includeInherited=true)
-yfiles:yfiles_get_symbol_details(name="GraphOverviewComponent")
-yfiles:yfiles_search_documentation(query="tooltips context menu")
-```
-
 ## Core Concepts
 
-- **Tooltips**: query-item-tool-tip event, ToolTipInputMode configuration
-- **Context Menus**: populate-item-context-menu event, contextMenu array
-- **Click Events**: item-clicked, item-double-clicked, item-right-clicked
-- **Graph Search**: Highlights manager, custom matching logic
-- **Overview**: GraphOverviewComponent for navigation
-- **Selection Events**: selection.item-added, selection.item-removed, current-item-changed
+- **Tooltips**: `query-item-tool-tip` event on `inputMode`, set `evt.toolTip` and `evt.handled = true`
+- **Context menus**: `populate-item-context-menu` event, assign `evt.contextMenu` array of `{ label, action }` items
+- **Click events**: `item-clicked`, `item-double-clicked`, `item-right-clicked` on `inputMode`
+- **Graph search**: Highlights manager + custom matching logic; use `graphComponent.highlights`
+- **Overview**: `GraphOverviewComponent` for minimap navigation
+- **Selection events**: `selection.item-added`, `selection.item-removed`, `current-item-changed`
 
-## When to Implement
+## Additional Resources
 
-- **Tooltips**: Show additional information on hover
-- **Context Menus**: Provide contextual actions via right-click
-- **Click Events**: React to user clicks on graph items
-- **Graph Search**: Enable finding and highlighting nodes/edges
-- **Overview**: Navigate large graphs with minimap
-- **Selection Events**: React to selection changes for details panels
-
-## Code Examples
-
-See [examples.md](examples.md) for:
-- Tooltip setup with HTML content
-- Context menu with conditional items
-- Graph search with highlighting
-- Overview component integration
-- Click event handlers
-- Selection change listeners
-
-## Reference
-
-See [reference.md](reference.md) for:
-- Event parameters and signatures
-- ToolTipInputMode configuration options
-- Context menu item format
-- GraphOverviewComponent API
-- Highlight manager usage
-- Selection API
+- **`references/examples.md`** — Tooltip with HTML content, conditional context menu items, search with highlighting, overview integration, click handlers, selection listeners
+- **`references/reference.md`** — Event signatures, `ToolTipInputMode` options, context menu item format, `GraphOverviewComponent` API, highlight manager, selection API
 
 ## Related Skills
 
-- `/yfiles-init` - Initial setup
-- `/yfiles-graphbuilder` - Build graphs from data
-- `/yfiles-nodestyle-basic` - Custom visuals for highlighting
-
-## MCP Tools
-
-- `yfiles:yfiles_get_symbol_details(name="GraphEditorInputMode")` - Input mode API
-- `yfiles:yfiles_get_symbol_details(name="GraphOverviewComponent")` - Overview component
-- `yfiles:yfiles_search_documentation(query="tooltips")` - Documentation
-- `yfiles:yfiles_search_by_description(query="search highlight")` - Find related APIs
+- `/yfiles-init` — Initial setup
+- `/yfiles-graphbuilder` — Build graphs from data
+- `/yfiles-nodestyle-basic` — Custom visuals for highlighting

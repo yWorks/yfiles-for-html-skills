@@ -1,11 +1,20 @@
 ---
 name: yfiles-graphbuilder
-description: Builds graphs from business data using GraphBuilder, TreeBuilder, or AdjacencyGraphBuilder. Handles node/edge ID mapping, hierarchical structures, and data binding. Use when importing data, loading JSON, creating graphs from arrays, or when user mentions "data to graph", "import data", "business data", "load from JSON", or "GraphBuilder".
+description: This skill should be used when the user asks to "build a graph from data", "load data into a graph", "import JSON into yFiles", "create nodes from an array", "use GraphBuilder", or mentions "data to graph", "import data", "business data", "GraphBuilder", "TreeBuilder", or "AdjacencyGraphBuilder".
 ---
 
 # Build Graphs from Data
 
-Converts business data into graph visualizations using GraphBuilder API.
+Convert business data into graph visualizations using the `GraphBuilder` API.
+
+## Before Building
+
+Always query the yFiles MCP for current API:
+
+```
+yfiles:yfiles_get_symbol_details(name="GraphBuilder")
+yfiles:yfiles_search_documentation(query="GraphBuilder tutorial")
+```
 
 ## Quick Start
 
@@ -23,54 +32,24 @@ builder.createEdgesSource({
 builder.buildGraph()
 ```
 
-## Before Building
-
-**Always query yFiles MCP for current API:**
-
-```
-yfiles:yfiles_get_symbol_details(name="GraphBuilder")
-yfiles:yfiles_search_documentation(query="GraphBuilder tutorial")
-```
-
-## Common Patterns
-
-See [patterns.md](patterns.md) for:
-- Basic node/edge creation
-- Custom styles from data
-- Labels from data
-- Node positioning
-- Updating existing graphs
-
-## Advanced Features
-
-See [advanced.md](advanced.md) for:
-- Group nodes (hierarchical graphs)
-- Ports and bends
-- TreeBuilder (for tree data)
-- AdjacencyGraphBuilder (for adjacency lists)
-
-## Complete Examples
-
-See [examples.md](examples.md) for full working code.
-
 ## Key Concepts
 
-- **Data stays in tags**: Original data stored in element `.tag` property
-- **ID mapping**: Use field names or functions for IDs
-- **Build order**: Groups before nodes, nodes before edges
-- **Provider functions**: For computed values (styles, labels, layouts)
-- **updateGraph()**: Updates existing graph instead of rebuilding
+- **Data stays in tags**: Original data objects are stored in `element.tag` after build
+- **ID mapping**: Use field name strings or accessor functions for `id`, `sourceId`, `targetId`
+- **Build order**: Groups → nodes → edges (groups must exist before their children)
+- **Provider functions**: Compute styles, labels, and layouts from data at build time
+- **updateGraph()**: Incrementally updates an existing graph instead of rebuilding from scratch
 
 ## After Building
 
-Graph likely needs layout:
+Apply a layout to position the nodes:
+
 ```
 /yfiles-layout
 ```
 
-## MCP Tools
+## Additional Resources
 
-- `yfiles:yfiles_get_symbol_details(name="GraphBuilder")` - Full API
-- `yfiles:yfiles_search_documentation(query="GraphBuilder")` - Tutorials
-- `yfiles:yfiles_get_symbol_details(name="TreeBuilder")` - For tree data
-- `yfiles:yfiles_get_symbol_details(name="AdjacencyGraphBuilder")` - For adjacency data
+- **`references/patterns.md`** — Node/edge creation, custom styles from data, labels, node positioning, updating graphs
+- **`references/advanced.md`** — Group nodes, ports and bends, `TreeBuilder`, `AdjacencyGraphBuilder`
+- **`references/examples.md`** — Complete working code examples

@@ -31,13 +31,22 @@ This plugin includes 8 specialized skills covering all aspects of yFiles for HTM
 
 ## Installation
 
-### Option 1: Install from GitHub (Recommended)
+### Option 1: Install via yWorks Marketplace (Recommended)
+
+Add the yWorks marketplace and install the plugin in two steps:
 
 ```bash
-/plugin install yfiles@github@yworks/yfiles-for-html-claude-plugin
+/plugin marketplace add yworks/yfiles-claude-marketplace
+/plugin install yfiles-for-html@yfiles
 ```
 
-### Option 2: Clone and Use Locally
+### Option 2: Install directly from GitHub
+
+```bash
+/plugin install yworks/yfiles-for-html-claude-plugin
+```
+
+### Option 3: Clone and Use Locally
 
 ```bash
 # Clone the repository
@@ -45,16 +54,6 @@ git clone https://github.com/yworks/yfiles-for-html-claude-plugin.git
 
 # Use with Claude Code
 claude --plugin-dir ./yfiles-for-html-claude-plugin
-```
-
-### Option 3: Add to Project
-
-```bash
-# Copy to your project's .claude directory
-cp -r yfiles-for-html-claude-plugin ~/.claude/plugins/yfiles
-
-# Or for project-specific installation:
-cp -r yfiles-for-html-claude-plugin /path/to/your/project/.claude/plugins/yfiles
 ```
 
 ## Usage

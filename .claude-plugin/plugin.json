@@ -1,10 +1,10 @@
 {
-  "name": "yfiles",
-  "version": "0.1.0",
+  "name": "yfiles-for-html",
+  "version": "0.2.0",
   "description": "Comprehensive skills for developing yFiles for HTML applications including initialization, graph building, layouts, custom styling, and interactivity features",
   "author": {
     "name": "yFiles Team",
-    "url": "https://www.yworks.com/products/yfiles-for-html"
+    "url": "https://www.yfiles.com/the-yfiles-sdk/web/yfiles-for-html"
   },
   "homepage": "https://github.com/yworks/yfiles-for-html-claude-plugin",
   "repository": "https://github.com/yworks/yfiles-for-html-claude-plugin",

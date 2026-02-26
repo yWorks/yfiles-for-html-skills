@@ -1,11 +1,22 @@
 ---
 name: yfiles-nodestyle-advanced
-description: Implements advanced node style features including viewport culling (isVisible), custom bounds (getBounds), and group node styles. Optimizes rendering performance and handles hierarchical visualization. Use when implementing viewport culling, custom bounds, group nodes, or when user mentions "isVisible", "getBounds", "group node", "viewport culling", or "rendering optimization".
+description: This skill should be used when the user asks to "implement viewport culling", "implement isVisible", "implement getBounds", "create a group node style", "optimize rendering performance", or mentions "isVisible", "getBounds", "group node style", "folder tab", "viewport culling", or "rendering outside layout bounds".
 ---
 
 # Advanced Node Style Features
 
-Implement viewport culling, custom bounds, and group node styles.
+Implement viewport culling, custom rendering bounds, and group node styles.
+
+## Before Implementing
+
+Always query the yFiles MCP for current API:
+
+```
+yfiles:yfiles_get_symbol_details(name="NodeStyleBase")
+yfiles:yfiles_list_members(name="NodeStyleBase")
+yfiles:yfiles_search_documentation(query="group node style")
+yfiles:yfiles_get_symbol_details(name="INode")
+```
 
 ## Quick Start
 
@@ -21,60 +32,32 @@ export class AdvancedNodeStyle extends NodeStyleBase {
   }
 
   protected getBounds(context: ICanvasContext, node: INode): Rect {
-    // Return actual rendering bounds (including badges, etc.)
+    // Return actual rendering bounds (including badges, shadows, etc.)
     return node.layout.toRect().getEnlarged(10)
   }
 }
 ```
 
-## Before Implementing
-
-**Always query yFiles MCP for current API:**
-
-```
-yfiles:yfiles_get_symbol_details(name="NodeStyleBase")
-yfiles:yfiles_list_members(name="NodeStyleBase")
-yfiles:yfiles_search_documentation(query="group node style")
-yfiles:yfiles_get_symbol_details(name="INode")
-```
-
 ## Core Concepts
 
-- **isVisible()**: Viewport culling for performance
-- **getBounds()**: Actual rendering bounds
-- **Group nodes**: Hierarchical container nodes
-- **Folding**: Collapsible groups
+- **isVisible()**: Skips rendering when the node is outside the viewport — implement when the node renders outside its layout bounds (e.g. shadows, glows)
+- **getBounds()**: Returns the actual rendered bounding box — implement when visual elements extend beyond `node.layout` (badges, decorators)
+- **Group node styles**: Style class for container/parent nodes in hierarchical graphs
+- **Folding**: Collapsible group nodes
 
-## When to Implement
+## When to Implement Each Method
 
-- **isVisible()**: Custom shapes extending beyond layout
-- **getBounds()**: Rendering beyond layout bounds (badges, shadows)
-- **Group styles**: Hierarchical graph visualization
+- **isVisible()**: Node renders content beyond its layout rectangle
+- **getBounds()**: Badges, drop shadows, or other decorators extend outside the layout rect
+- **Group styles**: Hierarchical graph with parent/child node relationships
 
-## Code Examples
+## Additional Resources
 
-See [examples.md](examples.md) for:
-- Viewport culling optimization
-- Custom bounds with badges
-- Group node styles
-- Folder tab rendering
-
-## Reference
-
-See [reference.md](reference.md) for:
-- isVisible() optimization strategies
-- getBounds() calculation patterns
-- Group node API
-- Performance considerations
+- **`references/examples.md`** — Viewport culling, custom bounds with badges, group node styles, folder tab rendering
+- **`references/reference.md`** — `isVisible()` strategies, `getBounds()` patterns, group node API, performance considerations
 
 ## Related Skills
 
-- `/yfiles-nodestyle-basic` - Start here
-- `/yfiles-nodestyle-configure` - Configuration
-- `/yfiles-nodestyle-interaction` - Hit testing
-
-## MCP Tools
-
-- `yfiles:yfiles_get_symbol_details(name="INode")` - Node API
-- `yfiles:yfiles_search_by_description(query="group node")` - Group nodes
-- `yfiles:yfiles_search_documentation(query="folding")` - Collapsible groups
+- `/yfiles-nodestyle-basic` — Start here for rendering fundamentals
+- `/yfiles-nodestyle-configure` — Data-driven configuration
+- `/yfiles-nodestyle-interaction` — Hit testing and edge cropping
