@@ -51,6 +51,8 @@ export class AdvancedNodeStyle extends NodeStyleBase {
 - **getBounds()**: Badges, drop shadows, or other decorators extend outside the layout rect
 - **Group styles**: Hierarchical graph with parent/child node relationships
 
+**Note**: When implementing yFiles interfaces, always use `BaseClass()` wrapper instead of TypeScript `implements`. The `@yfiles/eslint-plugin` rule `@yfiles/fix-implements-using-baseclass` enforces this pattern.
+
 ## Additional Resources
 
 - **`references/examples.md`** — Viewport culling, custom bounds with badges, group node styles, folder tab rendering

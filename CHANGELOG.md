@@ -5,6 +5,24 @@ All notable changes to the yFiles Claude Plugin will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-02-10
+
+### Added
+- ESLint plugin documentation in `yfiles-init` skill
+  - Comprehensive ESLint configuration guide in reference.md covering installation, flat config, and legacy .eslintrc
+  - Detailed explanation of all 8 yFiles ESLint rules
+  - Complete eslint.config.mjs example in examples.md
+  - TypeScript configuration guidance for typed linting
+  - Added ESLint setup to implementation checklist
+- ESLint rule notes across multiple skills:
+  - `yfiles-nodestyle-basic`, `yfiles-nodestyle-configure`, `yfiles-nodestyle-interaction`, `yfiles-nodestyle-advanced`: Note about `@yfiles/fix-implements-using-baseclass` rule
+  - `yfiles-interactivity`: Note about `@yfiles/replace-legacy-event-listeners` rule for correct event handling
+  - `yfiles-graphbuilder`: Warning about `@yfiles/suggest-setter-methods` rule for readonly properties
+- ESLint integration feature in README.md
+
+### Changed
+- Updated `yfiles-init` skill implementation steps to include ESLint configuration as recommended Step 4
+
 ## [0.1.0] - 2026-02-09
 
 ### Added
@@ -104,4 +122,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Version History
 
+- **0.2.0** (2026-02-10) - Added comprehensive ESLint plugin integration
 - **0.1.0** (2026-02-09) - Initial release with 8 comprehensive skills

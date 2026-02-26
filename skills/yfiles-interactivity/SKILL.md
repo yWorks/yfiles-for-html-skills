@@ -55,6 +55,8 @@ graph.nodes.forEach(node => {
 - **Overview**: `GraphOverviewComponent` for minimap navigation
 - **Selection events**: `selection.item-added`, `selection.item-removed`, `current-item-changed`
 
+**Note**: Always use `addEventListener` (yFiles 3.0) instead of `addListener` (yFiles 2.6). The `@yfiles/eslint-plugin` rule `@yfiles/replace-legacy-event-listeners` enforces this and auto-fixes legacy patterns.
+
 ## Additional Resources
 
 - **`references/examples.md`** — Tooltip with HTML content, conditional context menu items, search with highlighting, overview integration, click handlers, selection listeners

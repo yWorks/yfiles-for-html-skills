@@ -51,6 +51,8 @@ export class InteractiveNodeStyle extends NodeStyleBase {
 - **isHit()**: Node shape is not rectangular (ellipses, polygons, custom paths)
 - **getOutline()**: Edges should crop cleanly at the visible shape boundary
 
+**Note**: When implementing yFiles interfaces, always use `BaseClass()` wrapper instead of TypeScript `implements`. The `@yfiles/eslint-plugin` rule `@yfiles/fix-implements-using-baseclass` enforces this pattern.
+
 ## Additional Resources
 
 - **`references/examples.md`** — Hit testing for custom shapes, exclusion areas, circular/elliptical hit testing, complex outlines

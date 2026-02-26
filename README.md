@@ -28,6 +28,7 @@ This plugin includes 8 specialized skills covering all aspects of yFiles for HTM
 ✅ **API References** - Complete documentation for each feature
 ✅ **MCP Integration** - Works with yFiles MCP server for up-to-date API info
 ✅ **Progressive Disclosure** - Main skill files with detailed reference docs
+✅ **ESLint Integration** - Includes guidance for the official @yfiles/eslint-plugin to catch common mistakes
 
 ## Installation
 

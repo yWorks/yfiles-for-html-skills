@@ -40,6 +40,8 @@ builder.buildGraph()
 - **Provider functions**: Compute styles, labels, and layouts from data at build time
 - **updateGraph()**: Incrementally updates an existing graph instead of rebuilding from scratch
 
+**Important**: Never directly assign to readonly properties like `node.layout`, `edge.sourceNode`, or `edge.targetNode`. Use IGraph methods instead (e.g., `graph.setNodeLayout()`, `graph.setEdgePorts()`). The `@yfiles/eslint-plugin` rule `@yfiles/suggest-setter-methods` warns about these mistakes.
+
 ## After Building
 
 Apply a layout to position the nodes:
