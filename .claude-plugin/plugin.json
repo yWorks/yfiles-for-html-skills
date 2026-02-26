@@ -1,6 +1,6 @@
 {
   "name": "yfiles-for-html",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Comprehensive skills for developing yFiles for HTML applications including initialization, graph building, layouts, custom styling, and interactivity features",
   "author": {
     "name": "yFiles Team",
