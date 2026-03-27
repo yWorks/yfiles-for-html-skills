@@ -1,10 +1,10 @@
-# yFiles Claude Plugin
+# yFiles for HTML Skills and Claude Code Plugin
 
-A comprehensive Claude Code plugin providing skills for developing yFiles for HTML applications.
+A set of Agent Skills stored as a comprehensive Claude Code plugin with skills for developing yFiles for HTML applications.
 
 ## Overview
 
-This plugin includes 8 specialized skills covering all aspects of yFiles for HTML development:
+This repository includes specialized skills covering various aspects of yFiles for HTML development. It is bundled as a Claude Code plugin for direct use in Claude Code. These are the skills:
 
 ### Foundation Skills
 - **yfiles-init** - Initialize yFiles applications with GraphComponent and license registration
@@ -32,7 +32,13 @@ This plugin includes 8 specialized skills covering all aspects of yFiles for HTM
 
 ## Installation
 
-### Option 1: Install via yWorks Marketplace (Recommended)
+### Option 1: Install using [skills.sh](https://skills.sh/) for any agent (Recommended)
+
+```bash
+npx skills add yworks/yfiles-for-html-skills
+```
+
+### Option 2: Install into Claude Code using the marketplace
 
 Add the yWorks marketplace and install the plugin in two steps:
 
@@ -41,29 +47,23 @@ Add the yWorks marketplace and install the plugin in two steps:
 /plugin install yfiles-for-html@yfiles
 ```
 
-### Option 2: Install directly from GitHub
-
-```bash
-/plugin install yworks/yfiles-for-html-claude-plugin
-```
-
 ### Option 3: Clone and Use Locally
 
 ```bash
 # Clone the repository
-git clone https://github.com/yworks/yfiles-for-html-claude-plugin.git
+git clone https://github.com/yworks/yfiles-for-html-skills.git
 
 # Use with Claude Code
-claude --plugin-dir ./yfiles-for-html-claude-plugin
+claude --plugin-dir ./yfiles-for-html-skills
 ```
 
 ## Usage
 
-Skills can be invoked explicitly or will be automatically activated by Claude based on context.
+Skills can be invoked explicitly or will be automatically activated by your agent based on context.
 
 ### Explicit Invocation
 
-Use the `/` command to invoke a specific skill:
+E.g. in Claude, use the `/` command to invoke a specific skill:
 
 ```bash
 /yfiles:init                    # Initialize a new yFiles application
@@ -195,7 +195,7 @@ Adds interactive features:
 
 ## Working with yFiles MCP Server
 
-**The yFiles MCP server is automatically used by this plugin!** When you install the plugin, the yFiles MCP server will be configured and used.
+**The yFiles MCP server is automatically used by the Claude plugin!** When you install the Claude plugin, the yFiles MCP server will be configured and used.
 
 These skills are designed to work seamlessly with the [yFiles MCP server](https://www.yfiles.com/the-yfiles-sdk/web/yfiles-for-html/yfiles-mcp-server), which provides:
 
@@ -204,7 +204,7 @@ These skills are designed to work seamlessly with the [yFiles MCP server](https:
 - Implementation examples from official demos
 - Best practices and patterns
 
-> **Note**: The MCP server will be used automatically when Claude Code loads the plugin. However, you must be logged into the yFiles dev suite for the MCP server to access the documentation. Run `npx --yes yfiles-dev-suite@latest` if you haven't already.
+> **Note**: The MCP server will be used automatically when the agent loads the plugin. However, you must be logged into the yFiles dev suite for the MCP server to access the documentation. Run `npx --yes yfiles-dev-suite@latest` if you haven't already.
 
 The skills will automatically query the MCP server for:
 - Current API documentation
