@@ -1,3 +1,7 @@
+> [!WARNING]
+> The functionality in this repository is superceded by the functionality provided by the [yFiles AI Tools](https://yfiles.com/ai-tools) and agents should instead use the instructions found in https://yfiles.com/agent-start.md to get started. These AI Tools contain up-to-date skills, MCP-tools, and documentation. If you are looking for source code examples check out https://github.com/yWorks/yfiles-for-html-demos or better use the locally downloaded version of these demos from the evaluation package that can be obtained via the AI-Tools.
+
+
 # yFiles for HTML Skills and Claude Code Plugin
 
 A set of Agent Skills stored as a comprehensive Claude Code plugin with skills for developing yFiles for HTML applications.
